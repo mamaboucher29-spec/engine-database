@@ -4,7 +4,7 @@ import json
 import sqlite3
 import os
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 DB = "engines.db"
 
 # Les gains sont uniquement des valeurs de démonstration pour le simulateur.
@@ -263,4 +263,4 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     init_db()
     print(f"ENGINE DATABASE lancé sur http://localhost:{PORT}")
-    HTTPServer(("localhost", PORT), Handler).serve_forever()
+    HTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
